@@ -13,15 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.8 Release Assets
+      - name: Publish v1.0.9 Release Assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -f ahmed-ashraf-law-clients.apk ] && [ -f ahmed-ashraf-law-native.apk ]; then
-            gh release delete v1.0.8 -y 2>/dev/null || true
-            gh release create v1.0.8 \
+            gh release delete v1.0.9 -y 2>/dev/null || true
+            gh release create v1.0.9 \
               ahmed-ashraf-law-clients.apk \
               ahmed-ashraf-law-native.apk \
-              --title "تطبيق مكتب الأستاذ أحمد أشرف المحامي — v1.0.8" \
-              --notes "نسخة العملاء وبوابة مرشحي الهيئات القضائية (ahmed-ashraf-law-clients.apk) ونسخة إدارة المكتب (ahmed-ashraf-law-native.apk) — v1.0.8: المستندات المطلوبة مع إشعارات فورية، صورة المحامي المكبرة في الإشعارات، العربية والإنجليزية، الوضع الليلي والنهاري، وأزرار التواصل الاحترافية."
+              --title "تطبيق مكتب الأستاذ أحمد أشرف المحامي — v1.0.9" \
+              --notes "نسخة العملاء وبوابة مرشحي الهيئات القضائية (ahmed-ashraf-law-clients.apk) ونسخة إدارة المكتب (ahmed-ashraf-law-native.apk) — v1.0.9: رفع وعرض الملفات بدون حد أقصى للحجم عبر التقسيم التلقائي والبث المباشر مع شريط التقدم."
           fi

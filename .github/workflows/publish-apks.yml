@@ -1,0 +1,19 @@
+name: Publish APK Release Assets
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload APK assets to v1.0.4 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.0.4 ahmed-ashraf-law-clients.apk ahmed-ashraf-law-native.apk --clobber || \
+          gh release create v1.0.4 ahmed-ashraf-law-clients.apk ahmed-ashraf-law-native.apk \
+            --title "تطبيق مكتب الأستاذ أحمد أشرف المحامي — أندرويد (v1.0.4)" \
+            --notes "1) ahmed-ashraf-law-clients.apk — نسخة العملاء وملازم الهيئات القضائية فقط. 2) ahmed-ashraf-law-native.apk — نسخة إدارة المكتب."

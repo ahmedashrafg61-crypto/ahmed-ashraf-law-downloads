@@ -13,15 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.21 Release Assets
+      - name: Publish v1.0.25 Release Assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -f ahmed-ashraf-law-clients.apk ] && [ -f ahmed-ashraf-law-native.apk ]; then
-            gh release delete v1.0.21 -y 2>/dev/null || true
-            gh release create v1.0.21 \
+            gh release delete v1.0.25 -y 2>/dev/null || true
+            gh release create v1.0.25 \
               ahmed-ashraf-law-clients.apk \
               ahmed-ashraf-law-native.apk \
-              --title "تطبيق مكتب الأستاذ أحمد أشرف المحامي — v1.0.21" \
-              --notes "نسخة العملاء وبوابة مرشحي الهيئات القضائية (ahmed-ashraf-law-clients.apk) ونسخة إدارة المكتب (ahmed-ashraf-law-native.apk) — v1.0.21: إضافة قسم روابط رسمية هامة (النيابة العامة، مجلس الدولة، هيئة قضايا الدولة، محكمة النقض وغيرها) داخل الواجهة والبوابات."
+              --title "تطبيق مكتب الأستاذ أحمد أشرف المحامي — v1.0.25" \
+              --notes "الإصدار v1.0.25: مؤثرات وانتقالات احترافية، الرجوع التدريجي والنقر مرتين للخروج، اختفاء الشريط الأحمر بالملازم بعد 5 ثوانٍ، زر «علمت» للمستندات المطلوبة مع إخطار فوري للمكتب، التسجيل الآلي بكود لمرة واحدة مربوط ببصمة الجهاز، صفحة المنشورات التفاعلية المرتبطة بالموقع الرسمي، وروابط الهيئة العامة للاستثمار والضرائب المصرية ووزارة الداخلية بالأيقونات الرسمية."
           fi

@@ -13,15 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.30 Release Assets
+      - name: Publish v1.0.31 Release Assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -f ahmed-ashraf-law-clients.apk ] && [ -f ahmed-ashraf-law-native.apk ]; then
-            gh release delete v1.0.30 -y 2>/dev/null || true
-            gh release create v1.0.30 \
+            gh release delete v1.0.31 -y 2>/dev/null || true
+            gh release create v1.0.31 \
               ahmed-ashraf-law-clients.apk \
               ahmed-ashraf-law-native.apk \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.30" \
-              --notes "الإصدار v1.0.30: مؤثرات بصرية احترافية بأسلوب سامسونج One UI، شعارات مصرية رسمية لجميع التخصصات مع إضافة تخصص تأسيس الشركات والمحكمة الإدارية العليا، ترتيب الروابط الرسمية بدءاً بوزارة العدل ونقابة المحامين والمحكمة الدستورية العليا، إضافة الجروب العام لتعيينات الهيئات القضائية المصرية على فيسبوك، وإحصائيات الزوار والنشطين حالياً لمالك المكتب فقط."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.31" \
+              --notes "الإصدار v1.0.31: محرك مؤثرات بصرية متكامل بأسلوب سامسونج One UI (ظهور حقيقي مرتبط بالتمرير، عمق Parallax لصورة المكتب، بريق ذهبي متحرك، عدّاد أرقام متصاعد، شريط تقدم ذهبي، تمرير مرن، استجابة لمسية واهتزاز خفيف، وانتقالات انسيابية بين جميع التبويبات)، مع شعارات التخصصات الرسمية وتأسيس الشركات وجروب الهيئات القضائية وإحصائيات الزوار والنشطين."
           fi

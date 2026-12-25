@@ -13,15 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.42 Release Assets
+      - name: Publish v1.0.43 Release Assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -f ahmed-ashraf-law-clients.apk ] && [ -f ahmed-ashraf-law-native.apk ]; then
-            gh release delete v1.0.42 -y 2>/dev/null || true
-            gh release create v1.0.42 \
+            gh release delete v1.0.43 -y 2>/dev/null || true
+            gh release create v1.0.43 \
               ahmed-ashraf-law-clients.apk \
               ahmed-ashraf-law-native.apk \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.42" \
-              --notes "الإصدار v1.0.42 (للهواتف والأجهزة اللوحية): قفل التطبيق ببصمة الإصبع والوجه (BiometricPrompt الأصلي) من أيقونة البصمة في الشريط العلوي وأعلى الإعدادات الشاملة مع إعادة قفل تلقائي، ولوحة اختصارات سريعة في الواجهة الرئيسية لكافة الأدوات والحاسبات والقوالب والمحضرين وبوابة الشركات والمالية والبطاقة الرقمية."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.43" \
+              --notes "الإصدار v1.0.43 (حزمة الـ 12 أداة ذكية بضغطة واحدة للهواتف والأجهزة اللوحية): رول الجلسات اليومي وإثبات القرار، بطاقة المرافعة السريعة أمام المنصة، حافظة مستندات PDF رسمية مفهرسة، الإملاء الصوتي بالعربية، بنك الدفوع ومبادئ النقض، قوائم التحقق الإجرائية التلقائية، أقساط الأتعاب وصافي الربحية، عقود الأتعاب بالتوقيع باللمس وQR، توزيع مهام الفريق، مؤشرات أداء المكتب KPIs، ماسح البطاقة والتوكيل، والنسخة الاحتياطية الكاملة."
           fi

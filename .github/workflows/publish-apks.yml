@@ -13,15 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.39 Release Assets
+      - name: Publish v1.0.40 Release Assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -f ahmed-ashraf-law-clients.apk ] && [ -f ahmed-ashraf-law-native.apk ]; then
-            gh release delete v1.0.39 -y 2>/dev/null || true
-            gh release create v1.0.39 \
+            gh release delete v1.0.40 -y 2>/dev/null || true
+            gh release create v1.0.40 \
               ahmed-ashraf-law-clients.apk \
               ahmed-ashraf-law-native.apk \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.39" \
-              --notes "الإصدار v1.0.39: تحسين نظام الإشعارات بحيث تختفي العلامة الحمراء فوراً عند الضغط على الإشعار وتظهر عبارة «تمت القراءة» بخط صغير أنيق، مع الحفاظ على زر حذف الكل وكامل المزايا الاحترافية وحجم أخف متوافق مع جميع الهواتف القديمة والحديثة."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.40" \
+              --notes "الإصدار v1.0.40: إضافة كافة أنواع ودرجات الدعاوى في فتح ملف قضية جديدة بترتيب تنازلي يبدأ من محكمة النقض والمحكمة الإدارية العليا نزولاً لأقل درجة تقاضي، مع إتاحة اختيار المحامي المسؤول (د. أحمد أشرف المحامي / الأستاذ خطاب أنور المحامي)، وتصنيف الخصوم بين هيئة قضايا الدولة أو مدعى عليه أو مدعي مدني مع خانة لكتابة اسم الخصم المدني."
           fi

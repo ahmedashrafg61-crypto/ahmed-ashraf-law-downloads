@@ -13,15 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.47 Release Assets
+      - name: Publish v1.0.48 Release Assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -f ahmed-ashraf-law-clients.apk ] && [ -f ahmed-ashraf-law-native.apk ]; then
-            gh release delete v1.0.47 -y 2>/dev/null || true
-            gh release create v1.0.47 \
+            gh release delete v1.0.48 -y 2>/dev/null || true
+            gh release create v1.0.48 \
               ahmed-ashraf-law-clients.apk \
               ahmed-ashraf-law-native.apk \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.47" \
-              --notes "الإصدار v1.0.47: إضافة عدّاد حي دقيق لعدد مرات تحميل التطبيق (الإجمالي واليوم وتفصيل نسخة العملاء ونسخة المكتب) وعدد الهواتف المثبّت عليها التطبيق بالفعل مع قائمة أحدث الأجهزة المثبتة داخل لوحة مدير المكتب."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.48" \
+              --notes "الإصدار v1.0.48: موجز الصباح الذكي (7:30 ص) ومشاركة جدول اليوم للفريق، صندوق مراجعة مستندات العملاء (اعتماد/إعادة تصوير بإشعار فوري)، فواتير وإيصالات سداد PDF فاخرة بترويسة المكتب وQR، نظام الإنابة وتكليف الجلسات بين المحامين، وتثبيت أدواتك المفضلة بنجمة ⭐."
           fi

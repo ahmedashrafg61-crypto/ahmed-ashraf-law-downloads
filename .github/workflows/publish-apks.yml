@@ -13,15 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.51 Release Assets
+      - name: Publish v1.0.52 Release Assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -f ahmed-ashraf-law-clients.apk ] && [ -f ahmed-ashraf-law-native.apk ]; then
-            gh release delete v1.0.51 -y 2>/dev/null || true
-            gh release create v1.0.51 \
+            gh release delete v1.0.52 -y 2>/dev/null || true
+            gh release create v1.0.52 \
               ahmed-ashraf-law-clients.apk \
               ahmed-ashraf-law-native.apk \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.51" \
-              --notes "الإصدار v1.0.51: مكتبة قانونية وموسوعة دفوع ثرية ومتجددة باستمرار عن بُعد مع العمل أوفلاين (38+ مادة تشريعية مصرية في 9 فروع و25+ دفعاً ومبدأً قضائياً + توجيهات عملية للجلسة)، 8 صيغ وعرائض قضائية جاهزة، وتنسيق وتنظيم مريح للعين لكافة شاشات المكتب بأسطر رأسية منظمة (الموكل / الخصم / المحامي / الدائرة)."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.52" \
+              --notes "الإصدار v1.0.52: إشعار يومي آلي الساعة 9:00 مساءً بتوقيت القاهرة في تطبيق المكتب يخبرك كل ليلة هل توجد جلسات غداً (مع التفاصيل الكاملة) أم لا توجد جلسات — يعمل تلقائياً حتى مع إغلاق التطبيق أو إعادة تشغيل الهاتف، مع زر تجربة فوري ومفتاح تحكم داخل الإعدادات وموجز الصباح."
           fi

@@ -13,15 +13,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.53 Release Assets
+      - name: Publish v1.0.54 Release Assets (APKs + Google Play AAB + Store Graphics)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -f ahmed-ashraf-law-clients.apk ] && [ -f ahmed-ashraf-law-native.apk ]; then
-            gh release delete v1.0.53 -y 2>/dev/null || true
-            gh release create v1.0.53 \
-              ahmed-ashraf-law-clients.apk \
-              ahmed-ashraf-law-native.apk \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.53" \
-              --notes "الإصدار v1.0.53: تفعيل المزامنة التلقائية الشاملة عند تعديل أي بيان لعميل أو مرشح لهيئة قضائية بحيث يُطبَّق التعديل آلياً وفورياً على كل ما يخصه داخل التطبيق (القضايا، الجلسات، الرول، الفواتير، الأقساط، التوكيلات، العقود، الطعون، المهام، المستندات، طلبات التسجيل، وبصمة الجهاز)، مع إضافة زر تعديل كامل للمرشحين وطلبات التسجيل."
+            ASSETS="ahmed-ashraf-law-clients.apk ahmed-ashraf-law-native.apk"
+            [ -f ahmed-ashraf-law-clients-playstore.aab ] && ASSETS="$ASSETS ahmed-ashraf-law-clients-playstore.aab"
+            [ -f playstore-icon-512x512.png ] && ASSETS="$ASSETS playstore-icon-512x512.png"
+            [ -f playstore-feature-1024x500.png ] && ASSETS="$ASSETS playstore-feature-1024x500.png"
+            gh release delete v1.0.54 -y 2>/dev/null || true
+            gh release create v1.0.54 \
+              $ASSETS \
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.54 (يشمل حزمة Google Play AAB)" \
+              --notes "الإصدار v1.0.54: يتضمن حزمة متجر جوجل بلاي الرسمية الموقّعة لنسخة العملاء (ahmed-ashraf-law-clients-playstore.aab) المتوافقة مع Android 15 (API 35+) + الأيقونة الرسمية (512×512) والصورة المميزة (1024×500) + سياسة الخصوصية وحذف الحساب والبيانات من داخل التطبيق والموقع + كود المراجعة التجريبي (PLAY-2026)، إلى جانب نسختي APK المباشرتين (إدارة المكتب + العملاء)."
           fi

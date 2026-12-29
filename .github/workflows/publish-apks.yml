@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.58 Release Assets (Collapsible Radar & Multi-Factor Verification)
+      - name: Publish v1.0.60 Release Assets (Tasks Save, Exact Reminders & Client Notify)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -25,9 +25,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.58 -y 2>/dev/null || true
-            gh release create v1.0.58 \
+            gh release delete v1.0.60 -y 2>/dev/null || true
+            gh release create v1.0.60 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.58 (تطوير رادار مجلس الدولة والتحقق الذكي)" \
-              --notes "الإصدار v1.0.58 (تطبيق المكتب فقط لرادار مجلس الدولة): إضافة سهم لطي وفتح رأس لوحة رادار باركود مجلس الدولة حسب اختيارك مع شريط مصغّر أنيق عند الطي، وترقية محرك الفحص إلى التحقق الذكي متعدد العوامل (رقم الدعوى + السنة القضائية + المحكمة المختصة والفرع + نوع الدعوى والدائرة + اسم المدعي/الموكل) لمنع أي خلط بين دعاوى المحاكم المختلفة تماماً، وعرض شارات التحقق المؤكدة على كل قرار."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.60 (تطوير المهام والتذكير وإشعار العملاء)" \
+              --notes "الإصدار v1.0.60: تعديل وتحسين حفظ المهام الإدارية ومهام الفريق مع إضافة منبّه وإشعار تذكير دقيق بتنفيذ المهمة حسب التاريخ والساعة التي تحددها (يعمل حتى مع إغلاق التطبيق أو إعادة تشغيل الهاتف)، بالإضافة إلى خيار مباشر لإشعار العميل بالإجراء الذي تم واكتمل بالفعل سواء عبر إشعار على تطبيق العملاء أو رسالة جاهزة عبر الواتساب أو كليهما معاً."
           fi

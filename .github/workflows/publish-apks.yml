@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.54 Release Assets (APKs + Google Play AAB + Store Graphics)
+      - name: Publish v1.0.55 Release Assets (Office State Council QR Radar + Client APK + Google Play AAB)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -25,9 +25,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.54 -y 2>/dev/null || true
-            gh release create v1.0.54 \
+            gh release delete v1.0.55 -y 2>/dev/null || true
+            gh release create v1.0.55 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.54 (يشمل حزمة Google Play AAB)" \
-              --notes "الإصدار v1.0.54: يتضمن حزمة متجر جوجل بلاي الرسمية الموقّعة لنسخة العملاء (ahmed-ashraf-law-clients-playstore.aab) المتوافقة مع Android 15 (API 35+) + الأيقونة الرسمية (512×512) والصورة المميزة (1024×500) + سياسة الخصوصية وحذف الحساب والبيانات من داخل التطبيق والموقع + كود المراجعة التجريبي (PLAY-2026)، إلى جانب نسختي APK المباشرتين (إدارة المكتب + العملاء)."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.55 (رادار باركود مجلس الدولة لتطبيق المكتب)" \
+              --notes "الإصدار v1.0.55 (خاص بتطبيق المكتب): إضافة رادار باركود محاكم مجلس الدولة بجميع فروعه الرسمية (22 فرعاً: الديوان العام + الوجه البحري + الوجه القبلي) مع متابعة تلقائية لملفات PDF النصية وملفات Excel والملفات المصوّرة بالهاتف بخط اليد (مع دعم القراءة الذكية OCR)، والتحديث الآلي لقرارات الدعاوى وجدولة الجلسات القادمة وإرسال الإشعارات الفورية للمكتب، إلى جانب نسخة العملاء وحزمة متجر جوجل بلاي."
           fi

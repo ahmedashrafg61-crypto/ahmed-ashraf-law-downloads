@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.55 Release Assets (Office State Council QR Radar + Client APK + Google Play AAB)
+      - name: Publish v1.0.56 Release Assets (Smooth Performance + Roll Case-Number Edit)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -25,9 +25,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.55 -y 2>/dev/null || true
-            gh release create v1.0.55 \
+            gh release delete v1.0.56 -y 2>/dev/null || true
+            gh release create v1.0.56 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.55 (رادار باركود مجلس الدولة لتطبيق المكتب)" \
-              --notes "الإصدار v1.0.55 (خاص بتطبيق المكتب): إضافة رادار باركود محاكم مجلس الدولة بجميع فروعه الرسمية (22 فرعاً: الديوان العام + الوجه البحري + الوجه القبلي) مع متابعة تلقائية لملفات PDF النصية وملفات Excel والملفات المصوّرة بالهاتف بخط اليد (مع دعم القراءة الذكية OCR)، والتحديث الآلي لقرارات الدعاوى وجدولة الجلسات القادمة وإرسال الإشعارات الفورية للمكتب، إلى جانب نسخة العملاء وحزمة متجر جوجل بلاي."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.56 (تسريع شامل وسلاسة فائقة + تعديل رقم الدعوى في الرول)" \
+              --notes "الإصدار v1.0.56: تسريع شامل لحركة التطبيق والقوائم مع كثرة البيانات (تخزين مؤقت لتدفقات Firestore، قوائم ذكية سريعة ListView.builder مع RepaintBoundary، تسريع الترتيب الأبجدي العربي 50 ضعفاً، تهدئة البحث، ومنع التزامن الزائد) + إضافة زر تعديل رقم الدعوى وبيانات الجلسة في رول الجلسات اليومي والشهري وتبويب الجلسات مع تصحيح آلي متزامن في ملف القضية وجميع الجلسات والمهام المرتبطة."
           fi

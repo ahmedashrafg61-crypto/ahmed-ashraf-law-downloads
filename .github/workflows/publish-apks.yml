@@ -22,6 +22,9 @@ jobs:
             [ -f ahmed-ashraf-law-clients-playstore.aab ] && ASSETS="$ASSETS ahmed-ashraf-law-clients-playstore.aab"
             [ -f playstore-icon-512x512.png ] && ASSETS="$ASSETS playstore-icon-512x512.png"
             [ -f playstore-feature-1024x500.png ] && ASSETS="$ASSETS playstore-feature-1024x500.png"
+            for img in playstore-screenshot-*.png playstore-tablet-*.png; do
+              [ -f "$img" ] && ASSETS="$ASSETS $img"
+            done
             gh release delete v1.0.54 -y 2>/dev/null || true
             gh release create v1.0.54 \
               $ASSETS \

@@ -13,15 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.50 Release Assets
+      - name: Publish v1.0.51 Release Assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -f ahmed-ashraf-law-clients.apk ] && [ -f ahmed-ashraf-law-native.apk ]; then
-            gh release delete v1.0.50 -y 2>/dev/null || true
-            gh release create v1.0.50 \
+            gh release delete v1.0.51 -y 2>/dev/null || true
+            gh release create v1.0.51 \
               ahmed-ashraf-law-clients.apk \
               ahmed-ashraf-law-native.apk \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.50" \
-              --notes "الإصدار v1.0.50: إصلاح شامل للتطبيق المصغّر (الودجت) على الشاشة الرئيسية ليعمل تلقائياً بتوقيت القاهرة، إضافة زر «↻ تحديث» مباشر داخل الودجت، عرض مواعيد الطعون والجلسات بدقة، فتح رول اليوم ومواعيد الطعون مباشرةً بالضغط على الودجت، وتثبيت التطبيق المصغّر بضغطة واحدة من داخل التطبيق."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.51" \
+              --notes "الإصدار v1.0.51: مكتبة قانونية وموسوعة دفوع ثرية ومتجددة باستمرار عن بُعد مع العمل أوفلاين (38+ مادة تشريعية مصرية في 9 فروع و25+ دفعاً ومبدأً قضائياً + توجيهات عملية للجلسة)، 8 صيغ وعرائض قضائية جاهزة، وتنسيق وتنظيم مريح للعين لكافة شاشات المكتب بأسطر رأسية منظمة (الموكل / الخصم / المحامي / الدائرة)."
           fi

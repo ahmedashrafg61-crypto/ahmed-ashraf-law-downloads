@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.72 Release Assets (Fully Active Instant Privacy Mode + Full-Screen Glass Shield)
+      - name: Publish v1.0.73 Release Assets (Executive Suite: Interactive Calendar, Monthly Net Profit, Smart Pleading Brief, Direct Chat & Paid Consultations)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -25,9 +25,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.72 -y 2>/dev/null || true
-            gh release create v1.0.72 \
+            gh release delete v1.0.73 -y 2>/dev/null || true
+            gh release create v1.0.73 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.72 (تفعيل وضع الخصوصية الفوري)" \
-              --notes "الإصدار v1.0.72: (1) إصلاح وتفعيل «وضع الخصوصية الفوري» بالكامل في جميع التبويبات الرئيسية (الرئيسية، الموكلين، القضايا، الجلسات، الفواتير والأتعاب، كشف الحساب، وبوابة العملاء) لإخفاء الأرقام المالية والأسماء وأرقام الهواتف والأكواد فوراً دون فقدان موضع الشاشة، (2) إضافة ستار «حجب الشاشة بالكامل» الزجاجي بضغطة واحدة أو بالضغط المطوّل على أيقونة العين، (3) استمرار إشعارات السكون والخلفية (FCM) بالصوت الملكي المميز."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.73 (الحزمة التنفيذية الشاملة)" \
+              --notes "الإصدار v1.0.73: (1) التقويم القضائي الشهري التفاعلي الملوّن مع إضافة المواعيد لتقويم Google، (2) التقرير المالي الصافي الشهري للمكتب (الأرباح والمصروفات والعُهد والرواتب) مع طباعة PDF رسمي، (3) زر «تحضير المرافعة» الذكي داخل كل قضية مع مطابقة الدفوع والمواد القانونية من مكتبة المكتب، (4) زر المحادثة السريع المباشر على بطاقة كل قضية للمكتب والعملاء، (5) دعم الاستشارات المدفوعة والمرفقة بالمستندات من الموقع الرسمي وعرض مرفقاتها في تطبيق المكتب."
           fi

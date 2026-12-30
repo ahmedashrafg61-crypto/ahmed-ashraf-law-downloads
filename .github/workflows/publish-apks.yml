@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.65 Release Assets (Two-Part Reviewer Names, 120Hz Ultra-Smooth Performance & Executive Backdrop)
+      - name: Publish v1.0.67 Release Assets (New Case Status 'جديدة' + Silky Calm Top Bar Hide)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -25,9 +25,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.65 -y 2>/dev/null || true
-            gh release create v1.0.65 \
+            gh release delete v1.0.67 -y 2>/dev/null || true
+            gh release create v1.0.67 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.65" \
-              --notes "الإصدار v1.0.65: (1) إظهار اسم العميل أو المرشح ثنائياً فقط في جميع التقييمات بالتطبيق والموقع الرسمي مع دعم الأسماء المركبة، (2) تحسين جذري لسلاسة وخفة التطبيق بإزالة مسببات الثقل والعلامة المائية المعزولة وتفعيل معدل التحديث 90/120Hz، (3) خلفية تنفيذية احترافية فاخرة في الوضعين الفاتح والداكن بدون أي تأثير على الأداء."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.67" \
+              --notes "الإصدار v1.0.67: (1) إضافة خيار «جديدة» ضمن حالات القضية في كافة النماذج والتصفية وقرارات الجلسات، (2) اختفاء وظهور سلس وهادئ للغاية للبار العلوي عند التمرير بانزلاق ناعم للأعلى بدون أي اهتزاز."
           fi

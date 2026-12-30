@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.70 Release Assets (Distinctive Royal Notification & Alarm Chimes for Office & Client Apps)
+      - name: Publish v1.0.71 Release Assets (Background & Sleep FCM Push Notifications + Distinctive Royal Chimes)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -25,9 +25,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.70 -y 2>/dev/null || true
-            gh release create v1.0.70 \
+            gh release delete v1.0.71 -y 2>/dev/null || true
+            gh release create v1.0.71 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.70 (نغمة إشعارات مميزة)" \
-              --notes "الإصدار v1.0.70: (1) نغمة إشعارات ملكية مميزة وفريدة مدمجة في كلٍّ من تطبيق المكتب وتطبيق العملاء، (2) نغمة منبّه خاصة ومميزة لتنبيهات الجلسات والمواعيد القضائية، (3) تحديث قنوات إشعارات أندرويد تلقائياً لتفعيل الصوت المميز فور التثبيت، (4) إضافة زر تجربة النغمة المميزة داخل مركز الإشعارات."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.71 (إشعارات وضع السكون + الصوت المميز)" \
+              --notes "الإصدار v1.0.71: (1) تفعيل إشعارات Firebase Cloud Messaging عالية الأولوية لتصل كافة الإشعارات فوراً حتى في وضع سكون التطبيق أو إغلاقه بالكامل في تطبيق المكتب وتطبيق العملاء، (2) ربط إشعارات الخلفية بالنغمة الملكية المميزة وفتح الصفحة المختصة تلقائياً عند الضغط، (3) إضافة زر «اختبار السكون» وزر استثناء توفير البطارية داخل مركز الإشعارات."
           fi

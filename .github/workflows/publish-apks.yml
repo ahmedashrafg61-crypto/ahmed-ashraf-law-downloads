@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.71 Release Assets (Background & Sleep FCM Push Notifications + Distinctive Royal Chimes)
+      - name: Publish v1.0.72 Release Assets (Fully Active Instant Privacy Mode + Full-Screen Glass Shield)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -25,9 +25,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.71 -y 2>/dev/null || true
-            gh release create v1.0.71 \
+            gh release delete v1.0.72 -y 2>/dev/null || true
+            gh release create v1.0.72 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.71 (إشعارات وضع السكون + الصوت المميز)" \
-              --notes "الإصدار v1.0.71: (1) تفعيل إشعارات Firebase Cloud Messaging عالية الأولوية لتصل كافة الإشعارات فوراً حتى في وضع سكون التطبيق أو إغلاقه بالكامل في تطبيق المكتب وتطبيق العملاء، (2) ربط إشعارات الخلفية بالنغمة الملكية المميزة وفتح الصفحة المختصة تلقائياً عند الضغط، (3) إضافة زر «اختبار السكون» وزر استثناء توفير البطارية داخل مركز الإشعارات."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.72 (تفعيل وضع الخصوصية الفوري)" \
+              --notes "الإصدار v1.0.72: (1) إصلاح وتفعيل «وضع الخصوصية الفوري» بالكامل في جميع التبويبات الرئيسية (الرئيسية، الموكلين، القضايا، الجلسات، الفواتير والأتعاب، كشف الحساب، وبوابة العملاء) لإخفاء الأرقام المالية والأسماء وأرقام الهواتف والأكواد فوراً دون فقدان موضع الشاشة، (2) إضافة ستار «حجب الشاشة بالكامل» الزجاجي بضغطة واحدة أو بالضغط المطوّل على أيقونة العين، (3) استمرار إشعارات السكون والخلفية (FCM) بالصوت الملكي المميز."
           fi

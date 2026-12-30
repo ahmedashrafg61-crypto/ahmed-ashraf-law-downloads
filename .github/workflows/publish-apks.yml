@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.73 Release Assets (Executive Suite: Interactive Calendar, Monthly Net Profit, Smart Pleading Brief, Direct Chat & Paid Consultations)
+      - name: Publish v1.0.73 Release Assets (Executive Suite — Calendar, Net Profit, Pleading Brief, Direct Chat & Paid Consultations)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

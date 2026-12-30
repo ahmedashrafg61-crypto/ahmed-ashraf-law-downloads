@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.73 Release Assets (Executive Suite — Calendar, Net Profit, Pleading Brief, Direct Chat & Paid Consultations)
+      - name: Publish v1.0.74 Release Assets (Organized Office Hub — 5-Tab Bar, 36-Tool Categorized Hub, Spotlight Search & Zero Feature Loss)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -25,9 +25,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.73 -y 2>/dev/null || true
-            gh release create v1.0.73 \
+            gh release delete v1.0.74 -y 2>/dev/null || true
+            gh release create v1.0.74 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.73 (الحزمة التنفيذية الشاملة)" \
-              --notes "الإصدار v1.0.73: (1) التقويم القضائي الشهري التفاعلي الملوّن مع إضافة المواعيد لتقويم Google، (2) التقرير المالي الصافي الشهري للمكتب (الأرباح والمصروفات والعُهد والرواتب) مع طباعة PDF رسمي، (3) زر «تحضير المرافعة» الذكي داخل كل قضية مع مطابقة الدفوع والمواد القانونية من مكتبة المكتب، (4) زر المحادثة السريع المباشر على بطاقة كل قضية للمكتب والعملاء، (5) دعم الاستشارات المدفوعة والمرفقة بالمستندات من الموقع الرسمي وعرض مرفقاتها في تطبيق المكتب."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.74 (لوحة إدارة المكتب المنظمة والذكية)" \
+              --notes "الإصدار v1.0.74 (إعادة تنظيم كاملة بدون فقدان أي ميزة): (1) شريط سفلي يومي من 5 تبويبات (الرئيسية، القضايا، الجلسات، العملاء، الأدوات)، (2) مركز أدوات مرئي مصنف إلى 5 مجموعات ملونة + قسم «أدواتي المثبتة ⭐» لكل الـ 36 أداة والأقسام الثانوية، (3) بحث فوري موحد (Spotlight) في الشريط العلوي للانتقال بضغطة واحدة لأي أداة أو قسم أو عميل أو قضية، (4) تبسيط شاشة الرئيسية وتنظيف بطاقات القضايا والعملاء بقائمة «المزيد ⋮» أنيقة مع الاحتفاظ الكامل بكل الإجراءات."
           fi

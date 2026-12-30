@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.68 Release Assets (Visitor Banner Fix, Google One Fix, Quota Shield & App-Wide Hardening)
+      - name: Publish v1.0.69 Release Assets (Badge Fix, Office-Only Printing, Organized Top Menu & Continuous Legal Research Auto-Add)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -25,9 +25,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.68 -y 2>/dev/null || true
-            gh release create v1.0.68 \
+            gh release delete v1.0.69 -y 2>/dev/null || true
+            gh release create v1.0.69 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.68" \
-              --notes "الإصدار v1.0.68: (1) إصلاح جذري لبار «نشطون الآن» وإحصائيات الزوار والهواتف المثبتة بتقليل استهلاك Firestore بنسبة 98% وحفظ كاش فوري، (2) إصلاح كامل لربط Google One بتثبيت المفتاح السري، فتح آمن للمتصفح، تنبيهات فورية، وخيار Google OAuth البديل، (3) حماية كافة طلبات الشبكة بمهلة زمنية وإصلاح الأزرار الصامتة."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.69" \
+              --notes "الإصدار v1.0.69: (1) حل جذري لمشكلة رقم الإشعارات العالق على أيقونة التطبيق مع عرض تنبيهات الهاتف داخل جرس الإشعارات، (2) إتاحة الطباعة المباشرة حصرياً في تطبيق المكتب فقط وحظرها في تطبيق العملاء، (3) تنظيم أزرار الشريط العلوي بقائمة وصول سريع مرتبة، (4) تفعيل البحث القانوني والتحديث التلقائي المستمر للدفوع والمكتبة القانونية مع الإضافة التلقائية."
           fi

@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.62 Release Assets (Instant Add/Edit Modals & Firestore Rules Fix)
+      - name: Publish v1.0.64 Release Assets (New Case Fix, Complete Monthly Roll, Auto-Hide Top Bars & Control Panel First)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -25,9 +25,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.62 -y 2>/dev/null || true
-            gh release create v1.0.62 \
+            gh release delete v1.0.64 -y 2>/dev/null || true
+            gh release create v1.0.64 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.62 (إصلاح شامل لأزرار الإضافة والتعديل)" \
-              --notes "الإصدار v1.0.62: معالجة شاملة لعدم استجابة أزرار «قضية جديدة»، «تعديل القضية»، «جلسة جديدة»، «مهمة إدارية»، «عميل جديد»، و«إصدار فاتورة أتعاب» عبر القراءة الفورية من الكاش (0 مللي ثانية) وإصلاح تعارض أزرار الإضافة العائمة، مع إظهار رسائل التحقق بوضوح داخل النوافذ وتحديث قواعد حفظ البيانات لحفظ كافة السجلات بنجاح دون أي رفض أو تعليق."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.64" \
+              --notes "الإصدار v1.0.64: (1) إصلاح جذري ونهائي لزر «قضية جديدة» بفتح فوري وحفظ عبر الخادم + زر علوي إضافي، (2) استكمال كافة بيانات الرول الشهري التلقائي (رقم الدعوى، اسم الموكل، الخصم، الجلسة التالية، الجلسة السابقة، وآخر قرار في الدعوى)، (3) حركة ديناميكية للبارات العلوية تختفي وتظهر تلقائياً مع التمرير، (4) وضع «لوحة إدارة التحكم» كأول خيار بعد الرئيسية وفي الواجهة الرئيسية فوق بوابة متابعة العملاء."
           fi

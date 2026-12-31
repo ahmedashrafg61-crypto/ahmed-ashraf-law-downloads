@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.74 Release Assets (Organized Office Hub — 5-Tab Bar, 36-Tool Categorized Hub, Spotlight Search & Zero Feature Loss)
+      - name: Publish v1.0.75 Release Assets (Sleep Notifications Native Engine — Multi-Memo Single Device-Locked Approval Codes)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -25,9 +25,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.74 -y 2>/dev/null || true
-            gh release create v1.0.74 \
+            gh release delete v1.0.75 -y 2>/dev/null || true
+            gh release create v1.0.75 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.74 (لوحة إدارة المكتب المنظمة والذكية)" \
-              --notes "الإصدار v1.0.74 (إعادة تنظيم كاملة بدون فقدان أي ميزة): (1) شريط سفلي يومي من 5 تبويبات (الرئيسية، القضايا، الجلسات، العملاء، الأدوات)، (2) مركز أدوات مرئي مصنف إلى 5 مجموعات ملونة + قسم «أدواتي المثبتة ⭐» لكل الـ 36 أداة والأقسام الثانوية، (3) بحث فوري موحد (Spotlight) في الشريط العلوي للانتقال بضغطة واحدة لأي أداة أو قسم أو عميل أو قضية، (4) تبسيط شاشة الرئيسية وتنظيف بطاقات القضايا والعملاء بقائمة «المزيد ⋮» أنيقة مع الاحتفاظ الكامل بكل الإجراءات."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.75 (إصلاح إشعارات وضع السكون + كود واحد متعدد الملازم)" \
+              --notes "الإصدار v1.0.75: (1) حل جذري لوصول الإشعارات في وضع السكون وقفل الشاشة وإغلاق التطبيق عبر محرك مزامنة خلفية أصلي للأندرويد (AlarmManager AllowWhileIdle + WakeLock) بصوتها المميز وبدون تكرار + زر استثناء البطارية بضغطة واحدة واختبار سكون حقيقي خلال 6 ثوانٍ، (2) إمكانية التأشير على ملزمة أو عدة ملازم أو «تحديد جميع الملازم» عند اعتماد المرشح لإصدار كود واحد فقط يشمل كل الملازم المعتمدة، ومقيّد بالشخص وهاتفه فقط ولا يجوز إعادة استخدامه مرة أخرى."
           fi

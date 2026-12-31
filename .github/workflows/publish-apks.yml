@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.75 Release Assets (Sleep Notifications Native Engine — Multi-Memo Single Device-Locked Approval Codes)
+      - name: Publish v1.0.76 Release Assets (State Council Radar — Lawyer Review/Approve & AI Mistake Rollback/Delete)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -25,9 +25,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.75 -y 2>/dev/null || true
-            gh release create v1.0.75 \
+            gh release delete v1.0.76 -y 2>/dev/null || true
+            gh release create v1.0.76 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.75 (إصلاح إشعارات وضع السكون + كود واحد متعدد الملازم)" \
-              --notes "الإصدار v1.0.75: (1) حل جذري لوصول الإشعارات في وضع السكون وقفل الشاشة وإغلاق التطبيق عبر محرك مزامنة خلفية أصلي للأندرويد (AlarmManager AllowWhileIdle + WakeLock) بصوتها المميز وبدون تكرار + زر استثناء البطارية بضغطة واحدة واختبار سكون حقيقي خلال 6 ثوانٍ، (2) إمكانية التأشير على ملزمة أو عدة ملازم أو «تحديد جميع الملازم» عند اعتماد المرشح لإصدار كود واحد فقط يشمل كل الملازم المعتمدة، ومقيّد بالشخص وهاتفه فقط ولا يجوز إعادة استخدامه مرة أخرى."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.76 (اعتماد ومراجعة وحذف قرارات رادار مجلس الدولة)" \
+              --notes "الإصدار v1.0.76: (1) زر «حذف وإلغاء من الدعوى» داخل رادار باركود مجلس الدولة لحذف أي قرار جلسة أضافه الذكاء الاصطناعي خطأً مع استعادة آخر قرار سابق بملف الدعوى وحذف الجلسة التلقائية ومنع الرادار من تكرار الخطأ، (2) قائمة «تحتاج مراجعتك ⚠️» للقرارات التي يشك الذكاء الاصطناعي في تطابقها دون إدراجها تلقائياً حتى يضغط المحامي على «اعتماد وإدراج بالدعوى ✓» (مع إمكانية تعديل النص أو التاريخ قبل الإدراج) أو «رفض وحذف ✕»."
           fi

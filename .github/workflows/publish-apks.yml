@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.77 Release Assets (Bidirectional Roll/Hearings Sync — Delete Wrong Hearings — Quota Fix)
+      - name: Publish v1.0.78 Release Assets (Secure Shared Cache — O(1) Memo & Client Portal Scaling)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -25,9 +25,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.77 -y 2>/dev/null || true
-            gh release create v1.0.77 \
+            gh release delete v1.0.78 -y 2>/dev/null || true
+            gh release create v1.0.78 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.77 (إصلاح شامل للرول والجلسات والمزامنة)" \
-              --notes "الإصدار v1.0.77: (1) مزامنة ثنائية فورية بين القضايا وجدول الجلسات والرول اليومي والشهري — أي تعديل لميعاد جلسة اليوم يظهر فوراً في كل الرولات بدون بقايا مواعيد قديمة، (2) دمج جلسات القضايا داخل تبويب الجلسات / رول اليوم وغداً والتقويم بتوقيت القاهرة، (3) زر «حذف» في الرول اليومي والشهري وتبويب الجلسات لحذف أي جلسة خاطئة نهائياً من الرول وملف القضية معاً، (4) معالجة جذرية لخطأ استنفاد حصة قاعدة البيانات اليومية مع نسخة احتياطية محلية فورية للرول."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.78 (الذاكرة المشتركة الآمنة لبوابة المرشحين والعملاء)" \
+              --notes "الإصدار v1.0.78: (1) تفعيل الذاكرة المشتركة الآمنة على السيرفر (/api/memo/catalog-bundle) + كاش فوري على الهاتف لفهرس الملازم بحيث يستهلك السيرفر قراءة واحدة كل 10 دقائق للجميع مهما زاد عدد المرشحين مع الحفاظ الكامل على قفل الهاتف الواحد والتحقق من الصلاحيات والعلامة المائية ومنع تصوير الشاشة، (2) إلغاء قراءات Firestore المكررة في بوابة العملاء ومعلومات الدفع."
           fi

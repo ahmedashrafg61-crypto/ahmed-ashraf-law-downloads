@@ -1,10 +1,11 @@
-name: Publish Windows Desktop App (.exe)
+name: Publish Windows Desktop Installer & App (.exe)
 
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
     paths:
+      - 'AhmedAshrafLaw-Setup.exe'
       - 'ahmed-ashraf-law-windows.exe'
       - '.github/workflows/publish-windows.yml'
 
@@ -17,11 +18,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Publish windows-latest Release Asset
+      - name: Publish windows-latest Release Assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete windows-latest -y 2>/dev/null || true
-          gh release create windows-latest ahmed-ashraf-law-windows.exe \
-            --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — نسخة اللاب توب (Windows .exe)" \
-            --notes "برنامج مستقل لويندوز 10 و 11 بأيقونة المكتب — يفتح نفس التطبيق الكامل بجميع أدواته الـ 37 (القضايا، العملاء، الجلسات، رادار مجلس الدولة، محرك الكتب الذكي + Gemini) مع تحديث تلقائي مباشر."
+          ASSETS=""
+          [ -f AhmedAshrafLaw-Setup.exe ] && ASSETS="$ASSETS AhmedAshrafLaw-Setup.exe"
+          [ -f ahmed-ashraf-law-windows.exe ] && ASSETS="$ASSETS ahmed-ashraf-law-windows.exe"
+          gh release create windows-latest $ASSETS \
+            --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — مُثبّت Windows (Setup.exe)" \
+            --notes "مُثبّت ويندوز العادي (Next -> Install) يُثبّت التطبيق كأي برنامج ويندوز عادي بأيقونة على سطح المكتب وقائمة ابدأ + نسخة محمولة مستقلة."

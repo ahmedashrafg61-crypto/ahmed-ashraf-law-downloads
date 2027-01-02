@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.83 Release Assets (Smart Online Egyptian Legal Library + Gemini Home + Compact Cards)
+      - name: Publish v1.0.85 Release Assets (Smart Online Egyptian Legal Library + Gemini Home + Compact Cards)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -30,9 +30,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.83 -y 2>/dev/null || true
-            gh release create v1.0.83 \
+            gh release delete v1.0.85 -y 2>/dev/null || true
+            gh release create v1.0.85 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.83 (البحث الآلي وإضافة موسوعات النقض والإدارية العليا + شاشة Gemini الرئيسية + بطاقات متناسقة)" \
-              --notes "الإصدار v1.0.83 لنسخة المكتب والعملاء: (1) تفعيل البحث الذكي والتزويد الآلي للمكتبة بـ 10 موسوعات لأحدث مبادئ محكمة النقض والمحكمة الإدارية العليا والدستورية والقوانين المصرية من الإنترنت + البحث الحر أو استيراد رابط PDF مباشر. (2) وضع «إعداد الدعاوى والكتب» أسفل «نظرة عامة» كصفحة رئيسية بأسلوب Gemini. (3) بطاقات وأيقونات متناسقة الحجم مع التمرير السلس."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.85 (البحث الآلي وإضافة موسوعات النقض والإدارية العليا + شاشة Gemini الرئيسية + بطاقات متناسقة)" \
+              --notes "الإصدار v1.0.85 لنسخة المكتب والعملاء: (1) تفعيل البحث الذكي والتزويد الآلي للمكتبة بـ 10 موسوعات لأحدث مبادئ محكمة النقض والمحكمة الإدارية العليا والدستورية والقوانين المصرية من الإنترنت + البحث الحر أو استيراد رابط PDF مباشر. (2) وضع «إعداد الدعاوى والكتب» أسفل «نظرة عامة» كصفحة رئيسية بأسلوب Gemini. (3) بطاقات وأيقونات متناسقة الحجم مع التمرير السلس."
           fi

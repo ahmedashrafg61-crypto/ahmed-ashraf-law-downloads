@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.86 Release Assets (22-Volume Multi-Chapter Legal Encyclopedia + Updated Law Codes + In-Book Search)
+      - name: Publish v1.0.87 Release Assets (Unlimited Book Size/Pages/OCR + Zero-Error Legal Audit + Responsive Refresh)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -30,9 +30,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.86 -y 2>/dev/null || true
-            gh release create v1.0.86 \
+            gh release delete v1.0.87 -y 2>/dev/null || true
+            gh release create v1.0.87 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.86 (22 موسوعة وكود قانوني محدث بصفحات كاملة + البحث داخل المرجع)" \
-              --notes "الإصدار v1.0.86: (1) ترقية المكتبة إلى 22 موسوعة وكوداً قانونياً مصرياً معدّلاً (121 باباً موسّعاً) بصفحات A4 كاملة كثيفة المحتوى شاملة مبادئ محكمة النقض والمحكمة الإدارية العليا والدستورية العليا وأحدث أكواد القوانين المصرية المعدّلة 2024–2026 وموسوعات الدفوع والصيغ والمواعيد وفن المرافعة. (2) توسيع تلقائي للمراجع القديمة القصيرة مع متابعة فورية للتقدم. (3) بحث فوري داخل صفحات كل مرجع وفلاتر للأقسام الـ 4."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.87 (حجم وصفحات غير محدودة + تدقيق قانوني آلي خالٍ من الأخطاء + إصلاح زر التحديث)" \
+              --notes "الإصدار v1.0.87: (1) إزالة كل الحدود القصوى لحجم الكتب والمراجع وعدد الصفحات والفقرات (شامل الكتب المصوّرة الضخمة عبر Gemini Files API والنسخ المتدرج على Google One). (2) محرك الصياغة والتدقيق القانوني الآلي بمرحلتين بالاعتماد على 24 فقرة من كتبك لضمان خلو العرائض والمذكرات من أي خطأ تشريعي أو إجرائي. (3) إصلاح استجابة زر التحديث الفوري مع مؤشر دوران ورسالة تأكيد واضحة."
           fi

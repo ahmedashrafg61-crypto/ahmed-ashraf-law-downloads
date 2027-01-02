@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.0.87 Release Assets (Unlimited Book Size/Pages/OCR + Zero-Error Legal Audit + Responsive Refresh)
+      - name: Publish v1.0.88 Release Assets (Luxury Obsidian-Emerald-Gold Theme + Case Exhibits Upload + Clean Times New Roman 16 / PT Bold Heading Exports)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -30,9 +30,9 @@ jobs:
             for img in playstore-screenshot-*.png playstore-tablet-*.png; do
               [ -f "$img" ] && ASSETS="$ASSETS $img"
             done
-            gh release delete v1.0.87 -y 2>/dev/null || true
-            gh release create v1.0.87 \
+            gh release delete v1.0.88 -y 2>/dev/null || true
+            gh release create v1.0.88 \
               $ASSETS \
-              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.87 (حجم وصفحات غير محدودة + تدقيق قانوني آلي خالٍ من الأخطاء + إصلاح زر التحديث)" \
-              --notes "الإصدار v1.0.87: (1) إزالة كل الحدود القصوى لحجم الكتب والمراجع وعدد الصفحات والفقرات (شامل الكتب المصوّرة الضخمة عبر Gemini Files API والنسخ المتدرج على Google One). (2) محرك الصياغة والتدقيق القانوني الآلي بمرحلتين بالاعتماد على 24 فقرة من كتبك لضمان خلو العرائض والمذكرات من أي خطأ تشريعي أو إجرائي. (3) إصلاح استجابة زر التحديث الفوري مع مؤشر دوران ورسالة تأكيد واضحة."
+              --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — v1.0.88 (ثيم فخم أوبسيديان وزمردي + رفع مستندات الدعوى + تصدير منضبط)" \
+              --notes "الإصدار v1.0.88: (1) ثيم عصري فخم جديد (أوبسيديان داكن + زمردي ملكي + ذهبي شامبانيا). (2) رفع صور وملفات Word وPDF داخل وقائع الدعوى والمستندات ليؤسس عليها التطبيق العرائض والمذكرات. (3) تصدير Word وPDF وطباعة منضبطة بلا نجوم أو رموز بخط Times New Roman 16 والعناوين بخط PT Bold Heading 16. (4) خزينة Google One صفرية القراءات وتفعيل تلقائي لمفتاح الذكاء الاصطناعي."
           fi

@@ -1,0 +1,27 @@
+name: Publish Windows Desktop App (.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'ahmed-ashraf-law-windows.exe'
+      - '.github/workflows/publish-windows.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-windows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish windows-latest Release Asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete windows-latest -y 2>/dev/null || true
+          gh release create windows-latest ahmed-ashraf-law-windows.exe \
+            --title "تطبيق مكتب الأستاذ/ أحمد أشرف المحامي — نسخة اللاب توب (Windows .exe)" \
+            --notes "برنامج مستقل لويندوز 10 و 11 بأيقونة المكتب — يفتح نفس التطبيق الكامل بجميع أدواته الـ 37 (القضايا، العملاء، الجلسات، رادار مجلس الدولة، محرك الكتب الذكي + Gemini) مع تحديث تلقائي مباشر."
